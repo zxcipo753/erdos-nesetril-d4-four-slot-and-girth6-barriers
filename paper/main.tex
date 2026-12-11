@@ -1,0 +1,330 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.0in,top=0.92in,bottom=0.92in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Four-Slot Orientations, Girth-Six Four-Clique Geometry, and Structural Barriers for Strong Edge-Coloring of Quartic Graphs},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Four-Slot Orientations, Girth-Six Four-Clique Geometry,\\and Structural Barriers for Strong Edge-Coloring of Quartic Graphs}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record structural theorems and exact obstructions for three decomposition frameworks aimed at the Erd\H{o}s--Ne\v{s}et\v{r}il conjecture for quartic graphs (\(\chi'_s(G)\le 20\)): four-column two-outgoing-slot decompositions (\(4\times 5\)), five-matching decompositions (\(5\times 4\)), and two-factor decompositions (\(2\times 10\)) at girth at least six. First, with no girth assumption, every feasible four-slot assignment of a simple quartic graph decomposes \(E(G)\) into four star forests whose conflict graphs each admit an explicit orientation of maximum indegree at most four. We establish an exact Hall cut criterion for extending a Vizing \(5\)-edge-coloring repair to a four-slot assignment, construct an \(18\)-vertex simple connected Class-\(2\) quartic graph \(G_{18}\) that defeats both the Vizing repair and disjoint two-column factor palettes while admitting an explicit \(4\times 5\) strong \(20\)-coloring, and prove four-slot feasibility whenever the factor-cycle multigraph \(\Gamma(F,B)\) covers all odd factor cycles by vertex-disjoint cycles (including all common-length \(2\)-factorizations and unions of two edge-disjoint Hamilton cycles). Second, for five-matching colorings minimizing equal-missing-color edges \(h\), we prove an exact simultaneous-Kempe inequality \(4h \le 2n + L_= - L_{\ne} - \sum_{i<j}\nu_{ij}\). Third, for every \(2\)-factor \(F\) of a quartic graph of girth at least six, we classify all \(K_4\)'s in \(K_F = L(G)^2[F]\), prove the exact neighborhood identity \(|E(K_F[N(z)])| = 15 + |E_G(U_z, V_z)| \le 26\) (equal to \(15\) at girth at least seven), deduce \(\chi(K_F)\le 11\) and an independent-transversal reduction to \(10\), and construct an explicit family of odd-order Class-\(2\) Cayley graphs of arbitrarily large girth that defeat both full-graph \(K_4\)-transversals and partitions into two triangle-free induced subgraphs even though \(\chi(K_F)\le 5\) and \(\chi'_s(G)\le 10\). Finally, we exhibit a certified \(364\)-vertex depth-\(5\) tree lock obstructing pure local \(1\)-move and \(2\)-swap elimination in the \((3,3,4)\) partition of \(K_F\). The overarching conjecture \(\chi'_s(G)\le 20\) remains open.
+\end{abstract}
+
+\section{Introduction}
+A \emph{strong edge-coloring} of a finite simple graph \(G\) is a proper coloring of the square of its line graph \(J(G) = L(G)^2\); equivalently, two edges receive distinct colors whenever they share an endpoint or are joined by a third edge. Write \(\chi'_s(G)\) for the strong chromatic index of \(G\). Erd\H{o}s and Ne\v{s}et\v{r}il~\cite{en85,en89} conjectured that \(\chi'_s(G)\le \tfrac{5}{4}\Delta^2\) for even maximum degree \(\Delta\), which at \(\Delta=4\) asks whether every simple graph of maximum degree at most four satisfies \(\chi'_s(G)\le 20\). Currently the best general upper bound at \(\Delta=4\) is \(\chi'_s(G)\le 21\) due to Huang, Santana, and Yu~\cite{hsy18}, whereas for bipartite quartic graphs the sharp bound \(\chi'_s(G)\le 16\) was recently proved by Qiao, Ying, and Lu~\cite{qyl26} using a potential-maximizing four-column orientation method.
+
+The purpose of this note is to isolate what transfers unconditionally from the bipartite orientation mechanism to general quartic graphs, and to exhibit exact mathematical obstructions explaining why three natural pathways to \(\chi'_s(G)\le 20\) do not close without new global ingredients:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Four-column two-outgoing-slot decompositions (\(4\times 5 = 20\)):} Section~\ref{sec:fourslot} proves that every feasible four-slot assignment yields an explicit orientation of every column conflict graph with maximum indegree at most four (Theorem~\ref{thm:indeg4}), gives an exact cut test for Vizing repairs (Theorem~\ref{thm:vizingcut}), constructs the \(18\)-vertex Class-\(2\) obstruction \(G_{18}\) (Theorem~\ref{thm:g18}), establishes positive four-slot feasibility via the factor-cycle multigraph \(\Gamma(F,B)\) (Theorem~\ref{thm:gamma}), and records the exact failure of degree-alone and vertex-\(3\)-colorability lifts (Proposition~\ref{prop:k7}).
+\item \textbf{Five-matching decompositions (\(5\times 4 = 20\)):} Section~\ref{sec:fivefours} derives the exact five-matching conflict identity and a simultaneous-Kempe switching inequality controlling the number \(h\) of equal-missing-color edges (Proposition~\ref{prop:kempe}).
+\item \textbf{Two-factor decompositions at girth \(\ge 6\) (\(2\times 10 = 20\)):} Section~\ref{sec:girth6} proves the girth-six Four-Clique Classification and exact neighborhood edge identity (Theorem~\ref{thm:girth6}), obtains \(\chi(K_F)\le 11\) and a critical independent-transversal reduction to \(10\) (Proposition~\ref{prop:chi11}), constructs an explicit arbitrary-girth Cayley family defeating both full-graph \(K_4\)-transversals and two-triangle-free splits while having \(\chi'_s(G)\le 10\) (Theorem~\ref{thm:cayley}), and certifies a \(364\)-vertex depth-\(5\) tree lock for local \((3,3,4)\) reconfigurations (Proposition~\ref{prop:treelock}).
+\end{enumerate}
+Every finite construction, graph property, explicit \(4\times 5\) coloring, girth-\(6\)/\(7\) neighborhood identity instance, \(C_p^3\) coloring, and depth-\(5\) tree-lock witness is independently verified by a self-contained pure-Python standard-library script.
+
+\section{Four-column two-outgoing-slot orientations}\label{sec:fourslot}
+
+Let \(G\) be a simple quartic graph, and write \(J = L(G)^2\). A \emph{four-slot assignment} consists of a choice of two-element outgoing slot set \(O_v \in \binom{[4]}{2}\) at every vertex \(v\in V(G)\) together with an orientation and column label \(i\in [4]\) on each edge \(uv\in E(G)\) such that, if \(uv\) is directed \(u\to v\) with label \(i\), then \(i\in O_u\setminus O_v\) and each slot \((u,i)\) with \(i\in O_u\) is used by exactly one outgoing edge. Equivalently, \(G\) is given a balanced orientation (two incoming and two outgoing arcs at every vertex) with arc labels in \([4]\) such that the two outgoing labels at each vertex are distinct and disjoint from its incoming labels.
+
+In any feasible four-slot assignment, each column \(F_i\) (the edges of label \(i\)) is a star forest with stars of size \(p_y\in\{1,2\}\), oriented from leaves (\(i\in O_b\)) to centers (\(i\notin O_y\)). Write \(L_y\) for the leaves of a column-\(i\) star centered at \(y\).
+
+\begin{theorem}[Four-slot orientation bound]\label{thm:indeg4}
+For every feasible four-slot assignment of a simple quartic graph \(G\) (with no girth assumption), each column conflict graph \(J[F_i]\) admits an orientation \(T_i\) of maximum indegree \(d^-(T_i)\le 4\).
+\end{theorem}
+
+\begin{proof}
+Fix a column \(i\in [4]\). Two distinct edges of \(F_i\) conflict in \(J\) either because they share a center (internal conflict) or because some physical edge of \(G\) connects an endpoint of one to an endpoint of the other. We orient all conflicts in \(J[F_i]\) by four rules, retaining any single orientation whenever multiple physical witnesses exist for the same conflicting pair:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Internal conflicts.} Between the two spokes of a size-\(2\) star, orient the conflict arbitrarily.
+\item \emph{Mixed connectors.} For a physical edge \(by\) with \(b\in L_x\) and \(y\) a center of a distinct star, orient the conflict from the single spoke \(bx\) toward every spoke of the \(y\)-star.
+\item \emph{Center--center connectors.} Two size-\(2\) centers cannot be adjacent: at a size-\(2\) center both incoming arcs already have label \(i\), so any physical edge between two size-\(2\) centers would enter one of them with label \(i\) while its tail has no outgoing slot \(i\), a contradiction. Hence every physical edge \(xy\) joining two centers has at least one singleton center, say \(x\). Orient its conflicts from the unique spoke of the \(x\)-star toward every spoke of the \(y\)-star.
+\item \emph{Leaf--leaf connectors.} Each column-\(i\) leaf \(b\) spends one outgoing physical edge on its own column-\(i\) spoke, leaving at most one other outgoing physical edge. Whenever a physical edge \(b\to d\) joins two column-\(i\) leaves, orient the conflict between their two spokes from the spoke at \(d\) toward the spoke at \(b\).
+\end{enumerate}
+Now fix any spoke \(by\in F_i\) with center \(y\). It receives at most \(p_y - 1\) internal conflicts. Each of the \(4 - p_y\) physical neighbors of \(y\) outside \(L_y\) contributes at most one incoming conflict (mixed or center--center). Finally, \(b\) has at most one outgoing physical edge to another column-\(i\) leaf, contributing at most one leaf--leaf incoming conflict. Thus
+\[
+d^-_{T_i}(by) \le (p_y - 1) + (4 - p_y) + 1 = 4. \qedhere
+\]
+\end{proof}
+
+Call a physical edge \(uv\) a \emph{defect edge} if \(|O_u\cap O_v|=1\) (otherwise \(O_u\) and \(O_v\) are complements). If \(O_u\cap O_v = \{a\}\) and \([4]\setminus(O_u\cup O_v) = \{b\}\), then \(uv\) acts as a leaf--leaf connector in column \(a\) and is the only possible type of center--center connector in column \(b\). Every odd cycle of \(G\) contains at least two defect edges (zero defects force bipartiteness, and one defect forces equal \(O\)-sets at its endpoints). When no defect edges exist, \(d^-(T_i)\le 3\).
+
+By the Alon--Tarsi theorem~\cite{at92}, if the Eulerian-subgraph alternating sum \(A(T_i) = \sum_{Q} (-1)^{|Q|}\) (over Eulerian subdigraphs \(Q\subseteq T_i\)) is nonzero, then \(J[F_i]\) is \(5\)-list-colorable. However, neither \(d^-(T_i)\le 4\) nor vertex \(3\)-colorability suffices by itself to guarantee \(5\)-colorability of a column or strong \(19\)-colorability.
+
+\begin{proposition}[Column chromatic number and \(3\)-colorable obstructions]\label{prop:k7}
+The following obstructions hold for quartic graphs:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Every finite simple \(6\)-regular graph \(H\) occurs as the conflict graph \(J[M]\) of a color class \(M\) in a proper \(4\)-edge-coloring of a simple bipartite quartic graph. In particular, taking \(H=K_7\) gives a bipartite quartic graph with a matching column requiring \(7\) colors despite having \(d^-(T_i)=3\).
+\item The blow-up \(C_5[I_2]\) is triangle-free and vertex \(3\)-colorable, yet all \(20\) of its edges pairwise conflict, so \(\chi'_s(C_5[I_2]) = 20\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), choose a balanced orientation of \(H\) (indegree and outdegree \(3\) at every vertex). Define a bipartite graph on \(\{a_x, b_x : x\in V(H)\}\) with matching edges \(M = \{a_x b_x : x\in V(H)\}\) and cross edges \(a_x b_y\) for each arc \(x\to y\) of \(H\). The graph is simple, bipartite, and \(4\)-regular, and \(a_x b_x, a_y b_y\) conflict in \(J\) precisely when \(xy\in E(H)\). Deleting \(M\) leaves a \(3\)-regular bipartite graph, which decomposes into three perfect matchings by Hall's theorem; thus \(M\) is one column of a proper \(4\)-edge-coloring. For (2), lift any proper \(3\)-coloring of \(C_5\) to the five independent pairs of \(C_5[I_2]\). Any two edges over the same or adjacent pentagon edges share a vertex or a join edge, while any two edges over disjoint pentagon edges are joined by the remaining pentagon edge bridging their endpoints.
+\end{proof}
+
+\begin{remark}
+In a general four-slot assignment, the local load-monotonicity swap of~\cite{qyl26} breaks down at size-\(2\) centers: if a center \(y\) receives two column-\(i\) arcs, its indegree is exhausted, so any third physical edge \(yb\) must leave \(y\) and enter \(b\), where it occupies no outgoing slot eligible for a local transposition at \(b\).
+\end{remark}
+
+We next characterize when a fixed Vizing \(5\)-edge-coloring repair extends to a four-slot assignment. Fix a proper \(5\)-edge-coloring of a quartic graph \(G\) with colors in \([5]\), and write \(m(v)\in [5]\) for the unique color missing at \(v\). For each color-\(5\) edge \(uv\), choose a tail (say \(u\)), prescribe \(u\to v\) with label \(m(u)\), and if \(v\) has an ordinary incident edge of color \(m(u)\), prescribe that edge to enter \(v\) as well.
+
+\begin{theorem}[Vizing-repair cut criterion]\label{thm:vizingcut}
+The prescriptions above extend to a four-slot assignment retaining all ordinary edge colors in \([4]\) if and only if the prescriptions agree on every edge and, for every \(S\subseteq V(G)\),
+\[
+p^-(S) \le \frac{|\delta(S)|}{2},
+\]
+where \(p^-(S)\) counts prescribed arcs entering \(S\) across its boundary \(\delta(S)\).
+\end{theorem}
+
+\begin{proof}
+In any balanced orientation of a quartic graph, summing indegrees over \(S\) yields \(2|S| - |E(S)| = |\delta(S)|/2\) arcs entering \(S\) across \(\delta(S)\), proving necessity. Conversely, let \(p^-(v)\) denote the prescribed indegree at \(v\), let \(E_{\mathrm{pres}}(S)\) be the set of prescribed arcs with both endpoints in \(S\), and assign each \(v\in V(G)\) exactly \(2 - p^-(v)\) free head slots (nonnegative by singleton cuts). Each unprescribed edge may match to a free head slot at either endpoint. For any vertex set \(S\subseteq V(G)\), noting that \(\sum_{v\in S} p^-(v) = p^-(S) + |E_{\mathrm{pres}}(S)|\), the total number of available head slots in \(S\) minus the number of unprescribed edges with both endpoints in \(S\) equals
+\[
+\sum_{v\in S}(2 - p^-(v)) - \bigl(|E(S)| - |E_{\mathrm{pres}}(S)|\bigr) = 2|S| - |E(S)| - p^-(S) \ge 0.
+\]
+Thus Hall's condition holds for every subset of unprescribed edges (taking \(S\) to be its endpoint set), and total capacity equals the number of unprescribed edges, yielding a balanced orientation. At a recolored tail its new label \(m(u)\) was missing; at a recolored head the only repeated label occurs on two incoming arcs; and the original color-\(5\) edges form a matching, so all four-slot rules hold.
+\end{proof}
+
+\begin{theorem}[Eighteen-vertex Class-\(2\) obstruction \(G_{18}\)]\label{thm:g18}
+Let \(G_{18}\) be the \(18\)-vertex simple connected quartic graph formed from a central triangle \(t_0 t_1 t_2\) by attaching, at each \(t_j\), a separate copy of \(K_5 - xy\) via the two spokes \(t_j x\) and \(t_j y\). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \(G_{18}\) is Class \(2\).
+\item There is an explicit proper \(5\)-edge-coloring of \(G_{18}\) whose fixed Vizing repair is infeasible for every orientation of its color-\(5\) edges.
+\item There is an explicit \(2\)-factorization \((F,B)\) of \(G_{18}\) admitting no four-slot assignment that reserves two disjoint columns for \(F\) and two for \(B\).
+\item Nevertheless, \(G_{18}\) admits an explicit unrestricted four-slot assignment whose four columns all satisfy \(d^-(T_i)\le 4\) and are each \(5\)-colorable (hence \(\chi'_s(G_{18})\le 20\)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each attached \(5\)-vertex block has \(9\) internal edges, whereas four matchings cover at most \(4\lfloor 5/2\rfloor = 8\) edges on \(5\) vertices, so \(G_{18}\) is Class \(2\). In every balanced orientation of \(G_{18}\), each \(5\)-vertex block has \(9\) internal arcs and \(10\) total indegree slots, so its two spokes carry one incoming and one outgoing arc across the block cut. Consequently each \(t_j\) has one incoming and one outgoing triangle arc, forcing the central triangle \(t_0 t_1 t_2\) to be a directed cycle.
+
+For (2), color \(K_5\) on \(\Z_5\) by assigning edge \(ab\) the color \((a+b)/2 \bmod 5\) (so vertex \(i\) misses color \(i\)), permute colors so \(x,y\) miss \(3,4\), delete \(xy\), and color the spokes \(t_j x, t_j y\) by \(3,4\). On the central triangle set \(c(t_0 t_1) = 5\), \(c(t_0 t_2) = 2\), \(c(t_1 t_2) = 1\). Then \(m(t_0) = 1\) and \(m(t_1) = 2\). Orienting \(t_0\to t_1\) forces the color-\(1\) edge \(t_2 t_1\) into \(t_1\) (creating a sink at \(t_1\)), while orienting \(t_1\to t_0\) forces the color-\(2\) edge \(t_2 t_0\) into \(t_0\) (creating a sink at \(t_0\)); both contradict the forced cyclic orientation of the triangle.
+
+For (3), let \(F\) consist of the central triangle and a Hamilton \(5\)-cycle in each copy of \(K_5 - xy\); the complement \(B\) consists of three \(6\)-cycles, one through each \(t_j\). Since \(t_0 t_1 t_2\) is cyclically oriented in every balanced orientation, consecutive edges along it must receive distinct labels, so two reserved \(F\)-labels cannot color this odd cycle.
+
+For (4), orient the triangle cyclically as \(t_0\to t_1\) (label \(0\)), \(t_1\to t_2\) (label \(1\)), \(t_2\to t_0\) (label \(2\)). Inside each block \(j\in\{0,1,2\}\) on vertices \(0,1,2,3,4\) with spokes to \(0,1\), orient the \(F\)-cycle \(0\text{-}2\text{-}4\text{-}1\text{-}3\text{-}0\) along the two paths \(0\to 2\to 4\to 1\) (labels \(a,b,a\)) and \(0\to 3\to 1\) (labels \(b,a\)), and orient the \(B\)-cycle \(t_j\text{-}0\text{-}4\text{-}3\text{-}2\text{-}1\text{-}t_j\) along \(1\to 2\to 3\to 4\to 0\) (labels \(c,d,c,d\)) and \(1\to t_j\to 0\) (labels \(d,c\)). Choosing \((a,b,c,d)\) equal to \((0,2,1,3)\), \((0,1,2,3)\), and \((1,2,0,3)\) for \(j=0,1,2\) respectively makes all four labels distinct at each \(t_j\) and satisfies all slot rules everywhere. Direct verification confirms \(d^-(T_i)\le 4\) and proper \(5\)-colorability of all four columns.
+\end{proof}
+
+We now give a positive sufficient condition for four-slot feasibility using two disjoint factor palettes. Given a \(2\)-factorization \((F,B)\) of a quartic graph \(G\), form the bipartite multigraph \(\Gamma(F,B)\) whose left vertices are the cycles of \(F\), whose right vertices are the cycles of \(B\), and which has one edge \(e_v\) joining the \(F\)-cycle and \(B\)-cycle containing \(v\) for each \(v\in V(G)\).
+
+\begin{theorem}[Factor-cycle multigraph feasibility]\label{thm:gamma}
+If \(\Gamma(F,B)\) contains a collection of vertex-disjoint cycles (allowing \(2\)-cycles formed by parallel edges) covering every vertex that represents an odd factor cycle, then \(G\) admits a feasible four-slot assignment reserving two columns for \(F\) and two for \(B\).
+\end{theorem}
+
+\begin{proof}
+Each selected cycle in \(\Gamma(F,B)\) is even because \(\Gamma\) is bipartite. Label its edges alternately \(+\) and \(-\). At each marked vertex \(v\in V(G)\), orient both \(F\)-edges out of \(v\) and both \(B\)-edges into \(v\) if \(e_v\) has sign \(+\), and reverse this if \(e_v\) has sign \(-\). Every covered factor cycle contains exactly one \(+\) vertex and one \(-\) vertex; orient both paths between them from \(+\) to \(-\) in \(F\) and from \(-\) to \(+\) in \(B\). Orient every uncovered factor cycle cyclically. The resulting orientation is balanced. On each even factor cycle, alternate its two reserved labels. On each odd factor cycle (necessarily covered), start just after its unique sink and alternate its two reserved labels around the cycle; the sole equal-label pair consists of the two arcs entering the sink, and the palettes of \(F\) and \(B\) are disjoint, verifying all four-slot rules.
+\end{proof}
+
+\begin{corollary}\label{cor:commonlen}
+Every simple quartic graph admitting a \(2\)-factorization in which all cycles of both factors have a common length \(r\) (in particular, the union of two edge-disjoint Hamilton cycles, including odd-order Class-\(2\) graphs of arbitrarily large girth) admits a feasible four-slot assignment.
+\end{corollary}
+
+\begin{proof}
+In this case \(\Gamma(F,B)\) is \(r\)-regular and bipartite with \(r\ge 3\). Two applications of Hall's theorem yield two edge-disjoint perfect matchings, whose union is a spanning collection of vertex-disjoint even cycles in \(\Gamma(F,B)\). Apply Theorem~\ref{thm:gamma}.
+\end{proof}
+
+\begin{remark}
+More generally, a two-palette four-slot assignment exists for \((F,B)\) if and only if some subset of edges of \(\Gamma(F,B)\) can be marked with signs \(\pm\) so that marked signs alternate cyclically along every factor cycle and every odd factor cycle contains at least one mark (in any balanced orientation, sources in \(F\) are sinks in \(B\), sources and sinks alternate on every noncyclically oriented cycle, and a cyclically oriented odd cycle cannot be \(2\)-labeled).
+\end{remark}
+
+\section{Five matchings and simultaneous Kempe exchanges}\label{sec:fivefours}
+
+For a proper \(5\)-edge-coloring of a simple quartic graph \(G\) with color classes \(M_1,\dots,M_5\), write \(H_i = J[M_i]\) and let \(m(v)\in [5]\) be the unique color missing at \(v\). For any submatching \(S\subseteq M_i\) of size \(s=|S|\) with endpoint set \(U\) (\(2s\) vertices), cut size \(b = |\delta_G(U)|\), and surplus connector count \(t = \sum_{\{e,e'\}\subset S}\max(0, c(e,e')-1)\) (where \(c(e,e')\) is the number of physical edges between \(e\) and \(e'\)), counting internal edges of \(G[U]\) gives
+\[
+|E(H_i[S])| = 3s - \frac{b}{2} - t.
+\]
+By the Kostochka--Yancey bound \(4|E|\ge 9|V|-5\) for \(5\)-critical graphs~\cite{ky14}, if \(\chi(H_i) > 4\) then \(M_i\) contains a submatching \(S\) of size \(s\ge 5\) with \(2b + 4t \le 3s + 5\).
+
+Let \(h\) be the number of physical edges \(uv\in E(G)\) with \(m(u)=m(v)\), and let \(t_i\) denote the surplus connector count for the full matching \(M_i\). Since a physical edge witnesses three column conflicts when \(m(u)=m(v)\) and two otherwise, summing over all \(2n\) edges gives the global identity
+\[
+\sum_{i=1}^5 |E(H_i)| = 4n + h - \sum_{i=1}^5 t_i.
+\]
+For each color pair \(\{i,j\}\), every vertex missing \(i\) or \(j\) is an endpoint of an alternating \(ij\)-path. Let \(w_{PQ}\) be the number of physical edges between endpoints of distinct \(ij\)-paths \(P,Q\) with different missing colors minus the number with equal missing colors, and let \(\nu_{ij}\) be the maximum weight of a matching on the \(ij\)-path components under edge weights \(|w_{PQ}|\). Let \(L_=\) (respectively \(L_{\ne}\)) count occurrences, over all \(\binom{5}{2}=10\) color pairs, of a physical edge with equal (respectively different) missing colors joining the two ends of the \emph{same} alternating path of length greater than one.
+
+\begin{proposition}[Simultaneous-Kempe inequality]\label{prop:kempe}
+In any proper \(5\)-edge-coloring of a simple quartic graph \(G\) minimizing \(h\),
+\[
+4h \le 2n + L_= - L_{\ne} - \sum_{1\le i<j\le 5} \nu_{ij}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a color pair \(\{i,j\}\), and choose a matching \(\mathcal{M}\) of \(ij\)-path components attaining \(\nu_{ij}\). Switching a subset of \(ij\)-paths changes \(h\) by \(\sum_{P<Q} w_{PQ}\mathbf{1}_{\text{exactly one of }P,Q\text{ switched}}\). Let each matched pair \(\{P,Q\}\in\mathcal{M}\) flip a fair coin for whether \(P\) is switched, and set \(Q\) to match \(P\) if \(w_{PQ}>0\) and oppose \(P\) if \(w_{PQ}<0\); let every unmatched path flip an independent fair coin. Between distinct groups, the indicator that exactly one path switches has expectation \(1/2\). Within a matched pair \(\{P,Q\}\), the contribution is \(0\) if \(w_{PQ}>0\) and \(w_{PQ} = -|w_{PQ}|\) if \(w_{PQ}<0\), which equals \(\tfrac{1}{2}(w_{PQ} - |w_{PQ}|)\). Hence the expected change in \(h\) is
+\[
+\frac{1}{2}\sum_{P<Q} w_{PQ} - \frac{1}{2}\nu_{ij}.
+\]
+Minimality of \(h\) forces this expectation to be nonnegative, so \(\sum_{P<Q} w_{PQ} \ge \nu_{ij}\).
+
+Now sum over all \(10\) pairs \(\{i,j\}\). Every edge \(uv\) with \(m(u)=m(v)\) appears in the four pairs containing \(m(u)\); in one pair it is itself a one-edge path (contributing \(0\) to \(L_=\) and \(0\) to \(\sum w_{PQ}\)), while in the other three pairs it either lies between distinct paths (contributing \(-1\) to \(w_{PQ}\)) or closes a path of length \(>1\) (counted in \(L_=\)). Every edge \(uv\) with \(m(u)\ne m(v)\) appears in the single pair \(\{m(u),m(v)\}\), either contributing \(+1\) to \(w_{PQ}\) or counted in \(L_{\ne}\). Since there are \(2n - h\) edges with \(m(u)\ne m(v)\), summing \(\sum_{P<Q} w_{PQ} \ge \nu_{ij}\) yields
+\[
+(2n - h - L_{\ne}) - (3h - L_=) \ge \sum_{i<j} \nu_{ij},
+\]
+which rearranges to the claimed inequality.
+\end{proof}
+
+Notice the exact structural gap exposed by Proposition~\ref{prop:kempe}: the simultaneous-Kempe inequality bounds the global aggregate \(h\), whereas ruling out a \(5\)-critical submatching requires a local cut bound \(2b+4t > 3s+5\) inside each individual color class \(M_i\).
+
+\section{Girth-six four-clique geometry and arbitrary-girth obstructions}\label{sec:girth6}
+
+Every quartic graph \(G\) decomposes into two \(2\)-factors \(F, B\) by Petersen's theorem. Write \(K_F = J[F]\) for the conflict graph on \(E(F)\). Showing \(\chi(K_F)\le 10\) and \(\chi(K_B)\le 10\) would yield \(\chi'_s(G)\le 20\).
+
+\begin{theorem}[Girth-six four-clique classification and neighborhood identity]\label{thm:girth6}
+Let \(G\) be a simple quartic graph of girth at least \(6\), let \(F\) be a \(2\)-factor of \(G\), and let \(B = E(G)\setminus E(F)\). Then \(K_F = J[F]\) satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \(K_F\) is \(12\)-regular and \(K_5\)-free.
+\item The \(4\)-cliques of \(K_F\) are precisely the geometric cliques
+\[
+Q_{xy} = \{e\in F : e \text{ is incident to } x \text{ or } y\}, \qquad xy\in B.
+\]
+\item Distinct \(4\)-cliques of \(K_F\) share at most \(2\) vertices, and every vertex \(z\in V(K_F)\) belongs to exactly \(4\) geometric \(4\)-cliques.
+\item For every \(z = uv \in F\), there exist disjoint \(5\)-element vertex sets \(U_z, V_z\subset V(G)\) such that
+\[
+|E(K_F[N(z)])| = 15 + |E_G(U_z, V_z)| \le 26,
+\]
+with exact equality \(|E(K_F[N(z)])| = 15\) whenever \(\operatorname{girth}(G)\ge 7\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first classify \(K_4\)'s. Suppose four pairwise disjoint \(F\)-edges form a clique in \(K_F\), and choose one physical connector edge between each pair. For any three of the four edges, their three connectors yield a simple cycle after inserting each \(F\)-edge whose two connectors use distinct endpoints; since the \(F\)-edges are disjoint, this cycle has length \(3\) plus the number of insertions, so girth \(\ge 6\) forces all three insertions. Hence at every one of the four edges, any two of its three connectors must use distinct endpoints, impossible on two endpoints.
+
+Thus any \(4\)-clique contains two incident \(F\)-edges \(va, vc\). Let \(h\) be another member of the clique; then \(v\notin h\) since \(F\) is \(2\)-regular. If neither endpoint of \(h\) belonged to \(N_G(v)\), connectors from \(a\) and \(c\) to endpoints of \(h\) would yield an \(a\)--\(c\) path of length \(2\) or \(3\) avoiding \(v\), closing a cycle of length \(4\) or \(5\) through \(v\). Also \(h\) cannot have both endpoints in \(N_G(v)\) (triangle), so \(h\) has a unique endpoint in \(N_G(v)\). Now let \(h,k\) be the two other members of the \(4\)-clique, meeting \(N_G(v)\) at \(d,e\). If \(d\ne e\), their conflict supplies a \(d\)--\(e\) path of length at most \(3\) avoiding \(v\), contradicting girth \(\ge 6\) together with \(dve\). Thus \(h,k\) are the two \(F\)-edges at the same neighbor \(d\in N_G(v)\). Since \(a\) and \(c\) each have only one additional \(F\)-edge available, \(vd\in B\), so the clique equals \(Q_{vd}\). Conversely, each \(Q_{xy}\) (\(xy\in B\)) is a \(4\)-clique.
+
+The same argument excludes \(K_5\): once \(va,vc\) and one third member fix \(d\), every further member must use \(d\), where only two \(F\)-edges exist. Moreover, any three members of \(Q_{vd}\) contain an incident pair fixing \(v\) and a third edge fixing \(d\) (a distinct base edge joining the outer ends of the incident pair would form a triangle), so distinct \(4\)-cliques share at most \(2\) vertices. For \(z=uv\in F\), the two \(B\)-edges at \(u\) and two at \(v\) give \(4\) distinct geometric cliques containing \(z\), exhausting all of them.
+
+For the neighborhood identity, fix \(z = uv \in F\), let \(p\) be the other \(F\)-edge at \(u\), and let \(q\) be the other \(F\)-edge at \(v\). On the \(u\)-side, besides \(p\), \(z\) has \(5\) neighbors in \(K_F\): the continuation of \(p\) and the two \(F\)-edges at each of the two \(B\)-neighbors of \(u\). Let \(U_z\) be their \(5\) endpoints farther from \(u\), and define \(V_z\) symmetrically on the \(v\)-side. Girth \(\ge 6\) prevents any vertex repetition inside \(U_z\) or \(V_z\) (cycle \(\le 4\)) and any collision between \(U_z\) and \(V_z\) (cycle \(\le 5\)), proving \(12\)-regularity of \(K_F\) and disjointness of \(U_z, V_z\).
+
+Now count edges in \(K_F[N(z)]\), i.e., triangles through \(z\) in \(K_F\). Triangles having an incident pair of \(G\)-edges come in three groups: \(6\) containing \(\{z,p\}\), \(6\) containing \(\{z,q\}\) (overlapping on \(\{z,p,q\}\)), and \(4\) formed by \(z\) with the two \(F\)-edges at each of the four \(B\)-neighbors of \(u,v\), for a total of \(6+6-1+4 = 15\) (by the neighbor-of-common-endpoint argument above, no other incident-pair triangles exist). A triangle of three pairwise disjoint \(F\)-edges must, by the connector argument, form a \(6\)-cycle traversing all three \(F\)-edges, so one connector leaves \(u\), one leaves \(v\), and the third connects the corresponding far endpoints in \(U_z\) and \(V_z\); conversely every edge in \(E_G(U_z, V_z)\) supplies such a triangle. Thus \(|E(K_F[N(z)])| = 15 + |E_G(U_z, V_z)|\).
+
+At girth \(\ge 7\), \(E_G(U_z, V_z) = \varnothing\), giving \(15\). At girth \(6\), the \(5\) vertices of \(U_z\) fall into parent groups of sizes \(1, 2, 2\) (according to their neighbor at distance \(2\) from \(u\)). No vertex \(w\in V_z\) can be adjacent to two vertices in the same parent group (creating a \(C_4\)), and no two vertices in \(V_z\) can share the same pair of neighbors in \(U_z\) (also creating a \(C_4\)). Writing \(d_U(w) = |N_G(w)\cap U_z|\), it follows that
+\[
+\sum_{w\in V_z} \binom{d_U(w)}{2} \le \binom{5}{2} - 2 = 8.
+\]
+If \(|E_G(U_z, V_z)| \ge 12\), convexity of \(\binom{d}{2}\) gives \(\sum_{w\in V_z}\binom{d_U(w)}{2} \ge 2\binom{3}{2} + 3\binom{2}{2} = 9\), a contradiction. Hence \(|E_G(U_z, V_z)| \le 11\) and \(|E(K_F[N(z)])| \le 26\).
+\end{proof}
+
+\begin{proposition}[Bounded-degree partitions and critical transversal reduction]\label{prop:chi11}
+Under the hypotheses of Theorem~\ref{thm:girth6}, \(\chi(K_F)\le 11\). Moreover, if an induced subgraph \(H\subseteq K_F\) admits an independent set meeting every \(K_4\) of \(H\), then \(\chi(H)\le 10\).
+\end{proposition}
+
+\begin{proof}
+Recall Lov\'asz's partition lemma~\cite{lov66}: if \(\sum_i (r_i + 1) > \Delta(H)\), a partition \((V_i)\) minimizing \(\sum_i (|E(H[V_i])| - r_i|V_i|)\) satisfies \(\Delta(H[V_i])\le r_i\) for every \(i\). Taking \((r_1, r_2) = (5, 6)\) on the \(12\)-regular \(K_5\)-free graph \(K_F\) and applying Brooks' theorem to both parts yields \(\chi(K_F)\le 5 + 6 = 11\). If \(H\subseteq K_F\) has an independent set hitting all its \(K_4\)'s, extend it to a maximal independent set \(I\) of \(H\); then \(H - I\) is \(K_4\)-free with \(\Delta(H-I)\le 11\), so a \((3,3,3)\)-partition and Brooks' theorem \(9\)-color \(H - I\), giving \(\chi(H)\le 10\).
+\end{proof}
+
+Consequently, any \(11\)-vertex-critical induced subgraph \(H\subseteq K_F\) would have minimum degree at least \(10\) and no independent transversal of its \(K_4\)'s. One might hope to find a \(K_4\)-transversal on the full graph \(K_F\) or split \(K_F\) into two triangle-free induced subgraphs. Our next theorem rules out both full-graph strategies at arbitrarily large girth, even on graphs with \(\chi(K_F)\le 5\).
+
+\begin{theorem}[Arbitrary-girth Cayley obstruction family]\label{thm:cayley}
+For every integer \(g\ge 6\) and every prime \(p > \max(g, 12)\), let \(A_g = \F_p\langle X,Y\rangle / (X,Y)^{g+1}\) be the degree-\(g\) truncated free associative algebra over \(\F_p\), and let \(P\) be the multiplicative subgroup generated by \(a = 1 + X\) and \(b = 1 + Y\). Let \(G = \operatorname{Cay}(P, \{a^{\pm 1}, b^{\pm 1}\})\), with \(F\) the \(a\)-cycles and \(B\) the \(b\)-cycles. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \(G\) is a simple quartic Class-\(2\) graph of odd order \(|P|\) (a power of \(p\)) and girth strictly greater than \(g\), and admits a feasible four-slot assignment.
+\item \(K_F\) admits neither an independent transversal of its geometric \(K_4\)'s nor a vertex partition into two triangle-free induced subgraphs.
+\item Nevertheless, \(\chi(K_F)\le 5\), \(\chi(K_B)\le 5\), and \(\chi'_s(G)\le 10\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The units of \(A_g\) with constant term \(1\) form a finite \(p\)-group, so \(|P|\) is an odd power of \(p\) (hence \(G\) is Class \(2\)), and \(a^p = 1 + X^p = 1\) (since \(p > g\)) gives order \(p\) for both \(a\) and \(b\). Consider any nonempty reduced word of length at most \(g\) in \(a^{\pm 1}, b^{\pm 1}\), grouped into alternating nonzero syllables with exponents \(e_1,\dots,e_s\) (\(|e_j| < p\)). In the expansion of the product, the alternating monomial picking one linear letter (\(X\) or \(Y\)) from each syllable has degree \(s\le g\) and unique coefficient \(\prod_{j=1}^s e_j \not\equiv 0 \pmod{p}\) (taking degree \(\ge 2\) from any syllable creates adjacent identical letters). Thus no nontrivial relation of length \(\le g\) holds, so \(G\) is simple, \(4\)-regular, and has girth \(> g\). All cycles of \(F\) and \(B\) have common length \(p\), so Corollary~\ref{cor:commonlen} gives four-slot feasibility.
+
+For (2), an independent set in \(K_F\) is an induced matching \(M\subseteq F\) in \(G\). Let \(W\) be the set of endpoints of \(M\). Then \(M\) hits every geometric clique \(Q_{xy}\) (\(xy\in B\)) if and only if every \(B\)-edge has at least one endpoint in \(W\); simultaneously, no \(B\)-edge can have both endpoints in \(W\) (otherwise it connects two edges of \(M\)). Thus an independent \(K_4\)-transversal of \(K_F\) exists if and only if there is \(W\subseteq V(G)\) meeting every \(B\)-edge in exactly one vertex with \(F[W]\) \(1\)-regular. Because every \(B\)-cycle has odd length \(p\), no such \(W\) exists.
+
+Similarly, suppose \(V(K_F)\) is colored red and blue with no monochromatic triangle. If the two \(F\)-edges at \(v\) are red, then at each \(B\)-neighbor \(w\) of \(v\) both \(F\)-edges must be blue (either red edge there closes a red triangle inside \(Q_{vw}\)). Propagating around the odd \(B\)-cycle of \(v\) yields a contradiction, so at every vertex the two incident \(F\)-edges must have opposite colors. This forces colors to alternate around every \(F\)-cycle, impossible since \(F\) consists of odd \(p\)-cycles.
+
+For (3), taking linear coefficients yields a group homomorphism \(\phi: P\to \Z_p\) with \(\phi(a) = 1\) and \(\phi(b) = 2\). Index each \(a\)-edge \((x, xa)\) by its start vertex \(x\). Two conflicting \(a\)-edges on the same \(a\)-cycle have \(\phi\)-values differing by \(\pm 1\) or \(\pm 2\); two conflicting \(a\)-edges joined by a \(b\)-connector have start vertices \(x\) and \(x a^i b^\epsilon a^{-j}\) with \(i,j\in\{0,1\}\) and \(\epsilon\in\{\pm 1\}\), so their \(\phi\)-difference is \(i + 2\epsilon - j \in \{\pm 1, \pm 2, \pm 3\}\). Hence \(\phi\) maps \(K_F\) homomorphically to the third power of the cycle \(C_p^3\). Every integer \(p\ge 12\) can be written as \(p = 4\alpha + 5\beta\) with integers \(\alpha,\beta\ge 0\) (take \(\beta = p \bmod 4\in\{0,1,2,3\}\)). Concatenating \(\alpha\) blocks \((0,1,2,3)\) and \(\beta\) blocks \((0,1,2,3,4)\) around \(C_p\) places equal colors at cyclic distance at least \(4\), giving a proper \(5\)-coloring of \(C_p^3\) and hence of \(K_F\). By symmetry \(\chi(K_B)\le 5\), so \(\chi'_s(G)\le 10\).
+\end{proof}
+
+Finally, we record a certified finite obstruction showing that local \(1\)-vertex moves and adjacent \(2\)-vertex exchanges cannot eliminate a bad geometric \(K_4\) in the \((3,3,4)\) Lov\'asz partition of \(K_F\) (maximizing \(\Psi = \sum_z d_{\pi(z)} - \sum_r |E(K_F[\pi^{-1}(r)])|\) with caps \((d_0,d_1,d_2) = (3,3,4)\) and then minimizing monochromatic \(K_4\)'s in parts \(0\) and \(1\)). At any monochromatic \(K_4\) \(Q\) in part \(0\), every \(z\in Q\) must have neighborhood profile \((\deg_0, \deg_1, \deg_2)\) equal either to \((3,4,5)\) or to \((3,3,6)\) with its three neighbors in part \(1\) forming a triangle (so moving \(z\) to part \(1\) creates a replacement \(K_4\)). An adjacent \(2\)-vertex swap between \(z\in Q\) and \(y\in N(z)\setminus Q\) in part \(b\in\{1,2\}\) changes \(\Psi\) by
+\begin{align*}
+\Delta\Psi(z,y)
+&= \bigl((3 - d_0) - (\deg_b(z) - d_b)\bigr) + \bigl((\deg_b(y) - d_b) - (\deg_0(y) - d_0)\bigr) + 2 \\
+&= 5 - \deg_b(z) + \deg_b(y) - \deg_0(y).
+\end{align*}
+
+\begin{proposition}[Depth-\(5\) tree-lock barrier for \((3,3,4)\) partitions]\label{prop:treelock}
+On the finite depth-\(5\) two-factor tree \(T\) rooted at a \(B\)-edge \(e_0\) (\(728\) vertices, \(364\) \(F\)-edges, modeling the local neighborhood of any girth-\(\ge 12\) quartic graph), all \(40\) interior \(F\)-edges---including the root clique \(Q\) and all \(28\) vertices of \(N_{K_F}(Q)\)---have full degree \(12\) in \(K_F\). There exists an explicit \((3,3,4)\)-partition of \(V(K_F(T))\) such that:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \(Q\) is monochromatic in part \(0\), while no other geometric \(K_4\) of \(T\) is monochromatic in part \(0\) or part \(1\);
+\item every one of the \(40\) full-degree vertices satisfies \(\deg_{\pi(u)}(u)\le d_{\pi(u)}\) and admits no strictly \(\Psi\)-improving \(1\)-vertex move;
+\item every \(z\in Q\) is locked against \(1\)-vertex moves (profile \((3,4,5)\), or \((3,3,6)\) with a triangle in part \(1\)); and
+\item every adjacent \(2\)-vertex exchange \((z,y)\) with \(z\in Q\) and \(y\in N_{K_F}(z)\setminus Q\) in part \(1\) or \(2\) satisfies \(\Delta\Psi(z,y)\le -1\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The explicit \(364\)-trit assignment is encoded and independently checked in the accompanying pure standard-library verification script, which constructs \(T\) and \(K_F(T)\) deterministically and checks all four conditions directly without external solvers.
+\end{proof}
+
+\section{Computational verification and author contributions}
+
+All finite constructions and structural checks in this note are verified by the standalone script \texttt{verification/verify\_pure\_stdlib.py} using only the Python standard library (zero \texttt{assert} statements; deterministic identical output under \texttt{python3 -I -B} and \texttt{python3 -O -I -B}). Specifically, the script verifies:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item all properties of \(G_{18}\) in Theorem~\ref{thm:g18}, including the Vizing sink obstruction, the forced cyclic triangle, the explicit four-slot assignment with \(d^-(T_i)\le 4\), and explicit \(5\)-colorings of all four columns;
+\item the \(K_7\) bipartite quartic lift and \(C_5[I_2]\) checks of Proposition~\ref{prop:k7}, together with an explicit four-slot assignment on \(K_5\);
+\item Theorem~\ref{thm:girth6} on the incidence graph of \(\mathrm{PG}(2,3)\) (girth \(6\)), a \(95\)-vertex girth-\(6\) cyclic lift of the Robertson graph, and a \(145\)-vertex girth-\(7\) cyclic lift of \(K_5\);
+\item the cyclic block \(5\)-coloring of \(C_p^3\) in Theorem~\ref{thm:cayley} for all \(12\le p\le 100\); and
+\item the \(364\)-vertex depth-\(5\) tree-lock witness of Proposition~\ref{prop:treelock}.
+\end{itemize}
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{at92}
+N.~Alon and M.~Tarsi,
+\emph{Colorings and orientations of graphs},
+Combinatorica \textbf{12} (1992), 125--134.
+
+\bibitem{en85}
+P.~Erd\H{o}s,
+\emph{Problems and results in combinatorial analysis and graph theory},
+Discrete Math.\ \textbf{72} (1988), 81--92.
+
+\bibitem{en89}
+R.~J.~Faudree, A.~Gy\'arf\'as, R.~H.~Schelp, and Z.~Tuza,
+\emph{Induced matchings in bipartite graphs},
+Discrete Math.\ \textbf{78} (1989), 83--87.
+
+\bibitem{hsy18}
+M.~Huang, M.~Santana, and G.~Yu,
+\emph{Strong chromatic index of graphs with maximum degree four},
+Electron.\ J.\ Combin.\ \textbf{25} (2018), \#P3.31.
+
+\bibitem{ky14}
+A.~Kostochka and M.~Yancey,
+\emph{Ore's conjecture on color-critical graphs is almost true},
+J.\ Combin.\ Theory Ser.\ B \textbf{109} (2014), 73--101.
+
+\bibitem{lov66}
+L.~Lov\'asz,
+\emph{On decomposition of graphs},
+Studia Sci.\ Math.\ Hungar.\ \textbf{1} (1966), 237--238.
+
+\bibitem{qyl26}
+P.~Qiao, Z.~Ying, and C.~Lu,
+\emph{Every bipartite graph of maximum degree four has strong chromatic index at most sixteen},
+preprint, December 2026.
+
+\end{thebibliography}
+
+\end{document}
